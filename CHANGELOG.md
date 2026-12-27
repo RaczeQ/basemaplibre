@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-27
+
 ### Fixed
 
 - `import basemaplibre` failed with ml2drender 1.0, which renamed its API: 1.x is now required
@@ -39,7 +41,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - An attribution shared by two basemaps of the same axes was written twice
 
-[Unreleased]: https://github.com/RaczeQ/basemaplibre/compare/0.1.1...HEAD
+[Unreleased]: https://github.com/RaczeQ/basemaplibre/compare/0.2.0...HEAD
+
+[0.2.0]: https://github.com/RaczeQ/basemaplibre/compare/0.1.1...0.2.0
 
 [0.1.1]: https://github.com/RaczeQ/basemaplibre/compare/0.1.0...0.1.1
 
