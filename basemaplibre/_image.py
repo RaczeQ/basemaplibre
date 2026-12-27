@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING, Any, NamedTuple
 from matplotlib.image import AxesImage
 from ml2drender import ProjectedBox
 
-from basemaplibre._render import Bbox, Crs, attribution_text, on_screen, projected_box
+from basemaplibre._render import Bbox, Crs, attribution_text, on_screen, pixels_of, projected_box
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -37,7 +37,7 @@ class View(NamedTuple):
     @property
     def key(self) -> tuple[object, ...]:
         """What differs between the images of views."""
-        return self.extent, self.size, self.box.pixels
+        return self.extent, self.size, pixels_of(self.box)
 
 
 class Framing(NamedTuple):
