@@ -645,6 +645,17 @@ class DrawTest(unittest.TestCase):
             figure.canvas.draw()
         return artist.get_array().shape[:2]
 
+    def test_pixels(self):
+        # Of the view, compared before rendering, as those of the image ml2drender returns.
+        crs = _render.crs_of(None)
+        left, _, bottom, _ = EXTENT
+        for width, height, size, ratio in [(3, 2, 101, 1.5), (1, 200, 99, 0.5), (7, 9, 65, 2.1)]:
+            with self.subTest(width=width, height=height, size=size, ratio=ratio):
+                bbox = (left, bottom, left + width * 1e4, bottom + height * 1e4)
+                box = _render.projected_box(bbox, size, ratio)
+                image, _ = _render.render(STYLE, crs, box)
+                self.assertEqual(_render.pixels_of(box), image.shape[1::-1])
+
     def test_unchanged(self):
         artist = basemap(source=STYLE)
         image = artist.get_array()

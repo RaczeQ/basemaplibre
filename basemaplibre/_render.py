@@ -19,9 +19,10 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Any, Literal, NamedTuple, TypeVar
 
 import httpx
+import ml2drender
 import numpy as np
 import pyproj
-from ml2drender import ProjectedBox, Renderer
+from ml2drender import MapRenderer, ProjectedBox, RenderedImage
 
 from basemaplibre._source import Labels, preprocess_style
 
@@ -109,6 +110,17 @@ def projected_box(bbox: Bbox, size: int, pixel_ratio: float) -> ProjectedBox:
     if not 1 <= size < 2**32 or not pixel_ratio > 0:
         raise ValueError(f"cannot draw {bbox} {size} CSS pixels wide at pixel ratio {pixel_ratio}")
     return ProjectedBox(bbox, size, pixel_ratio)
+
+
+def pixels_of(box: ProjectedBox) -> tuple[int, int]:
+    """Return the width and height of the image of `box`, as ml2drender rounds them (halves up)."""
+    left, bottom, right, top = box.bbox
+    width, height = right - left, top - bottom
+    scale = box.size / max(width, height)
+    return (
+        math.floor(max(1, math.floor(width * scale + 0.5)) * box.pixel_ratio + 0.5),
+        math.floor(max(1, math.floor(height * scale + 0.5)) * box.pixel_ratio + 0.5),
+    )
 
 
 def run(coroutine: Coroutine[Any, Any, T]) -> T:
@@ -249,7 +261,7 @@ async def _render(
     headers: dict[str, str] | None,
     timeout: Timeout,
     kept: dict[str, bytes],
-) -> tuple[bytes, str]:
+) -> tuple[RenderedImage, str]:
     async with contextlib.AsyncExitStack() as stack:
         # The style and its TileJSON are not cached on disk, only in `kept`: they name the current
         # tiles, whose URLs may change with the data (OpenFreeMap's carry its date), so a copy of an
@@ -308,8 +320,9 @@ async def _render(
                     attributions.append(json.loads(data).get("attribution"))
             return data
 
-        rgba = await Renderer(spec, tracked).projected(crs.projjson).render(box)
-    return rgba, attribution_text(attributions)
+        renderer = MapRenderer(spec, tracked).projected(ml2drender.Crs(crs.projjson))
+        image = await renderer.render(box)
+    return image, attribution_text(attributions)
 
 
 def render(
@@ -328,7 +341,6 @@ def render(
     The style and its TileJSON are put in `kept`, if given, for other renders of the style.
     """
     kept = {} if kept is None else kept
-    rgba, attribution = run(_render(style, crs, box, labels, load, headers, timeout, kept))
-    width, height = box.pixels
-    image = np.frombuffer(rgba, dtype=np.uint8).reshape(height, width, 4).copy()
-    return image, attribution
+    image, attribution = run(_render(style, crs, box, labels, load, headers, timeout, kept))
+    rgba = np.frombuffer(image.data, dtype=np.uint8)
+    return rgba.reshape(image.height, image.width, 4).copy(), attribution

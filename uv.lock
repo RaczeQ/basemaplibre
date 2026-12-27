@@ -283,7 +283,7 @@ test = [
 requires-dist = [
     { name = "httpx", specifier = ">=0.28.1,<1" },
     { name = "matplotlib", specifier = ">=3.9.1" },
-    { name = "ml2drender", specifier = ">=0.4.3" },
+    { name = "ml2drender", specifier = ">=1.0.0,<2" },
     { name = "numpy", specifier = ">=1.26" },
     { name = "pyproj", specifier = ">=3.6" },
 ]
@@ -2332,18 +2332,18 @@ wheels = [
 
 [[package]]
 name = "ml2drender"
-version = "0.4.3"
+version = "1.1.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "certifi" },
     { name = "httpx" },
 ]
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/b9/9b/9593997ad1b59ab34e8230f52cd40dfc80df21d2de81e6d43a5dcc516861/ml2drender-0.4.3-cp311-abi3-macosx_10_12_x86_64.whl", hash = "sha256:c38cc9fa2250048d551078564bcf2ab7b93f6d7734fce0263baa38c0816dcf07", size = 1431360, upload-time = "2026-11-19T14:57:22.982Z" },
-    { url = "https://files.pythonhosted.org/packages/3c/92/d260ea6ccfcd21cd5e5ba85c0ad8f24084c1dc1e86b9d8d420823c03c576/ml2drender-0.4.3-cp311-abi3-macosx_11_0_arm64.whl", hash = "sha256:c08835ddac4c37590121fd7ed1fcee2d07ad2415044f5bb729e541ccbd72d46d", size = 1342439, upload-time = "2026-11-19T14:57:24.556Z" },
-    { url = "https://files.pythonhosted.org/packages/01/9e/b42e06cc8e2e87363271bb77defa70ccf38f330a42d468bb2087afbea8b1/ml2drender-0.4.3-cp311-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:1a64e952f8e0f1c241723c474d7e29fb5046136816c2704647fddaf8cbaab240", size = 1366508, upload-time = "2026-11-19T14:57:26.1Z" },
-    { url = "https://files.pythonhosted.org/packages/6d/71/b956f6be36c7baaee45f1cc4b68487d6045f5b5d554dd97834188157c2c2/ml2drender-0.4.3-cp311-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:d23d80701cb6ad0904a3cae88ecd89a6702832933bc4a66c579676233d45238b", size = 1471429, upload-time = "2026-11-19T14:57:27.63Z" },
-    { url = "https://files.pythonhosted.org/packages/b8/3a/828eb6216d5d122e97942b1be98e706ccc9eb05dfc618e5e8a71bec344e2/ml2drender-0.4.3-cp311-abi3-win_amd64.whl", hash = "sha256:c8022d6b29c15c25b39e72dcf75949008b3c13ae20ce4ea2c69daaa07b008d6d", size = 1464691, upload-time = "2026-11-19T14:57:29.088Z" },
+    { url = "https://files.pythonhosted.org/packages/31/05/3f09c7d55e842c39bbe8dbcfad62323474b5cb8c0ac34c5d6dd13e7f9221/ml2drender-1.1.0-cp311-abi3-macosx_10_12_x86_64.whl", hash = "sha256:9357580c1042be233acae175fdafd827e6ca4a87a7096b06312fd9fcd0492993", size = 2036774, upload-time = "2026-12-19T14:39:14.852Z" },
+    { url = "https://files.pythonhosted.org/packages/e4/0f/526fb1d114393c3b1897beec572179a15c3c5e444f53e59b09465d63ba69/ml2drender-1.1.0-cp311-abi3-macosx_11_0_arm64.whl", hash = "sha256:a5a2492bba649961d91bdb3092955fe6b8caa5742156246765bb8163db9d4844", size = 1879989, upload-time = "2026-12-19T14:39:17.147Z" },
+    { url = "https://files.pythonhosted.org/packages/62/e8/25b7be535297bb29bc41f1ef5aa0d9dc716b14857d1997e7583170a80da1/ml2drender-1.1.0-cp311-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:fb94bbc3c99ecd8f13019559b135dc34ce6abd8c926cee12c034b5aef2f9fdcd", size = 1919328, upload-time = "2026-12-19T14:39:18.949Z" },
+    { url = "https://files.pythonhosted.org/packages/35/ba/eeb147104daca9d06118236fc240e13456cb50530620975296e0957c7105/ml2drender-1.1.0-cp311-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:8da4b5c957576ee48c035a7569b47c2f55b8ccbd63781d807f60e33083e0d1fa", size = 2089197, upload-time = "2026-12-19T14:39:20.542Z" },
+    { url = "https://files.pythonhosted.org/packages/64/b9/40f3fb490463e6d97cd78fb24c15ad0ce9c0cc99169679de5b67a136c5a1/ml2drender-1.1.0-cp311-abi3-win_amd64.whl", hash = "sha256:ca256c11fbab7f0cbc17b00edcd9ea6bff8fc171be6186d9de6e344b6e11fe95", size = 2094737, upload-time = "2026-12-19T14:39:22.131Z" },
 ]
 
 [[package]]
